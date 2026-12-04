@@ -1,0 +1,14 @@
+**
+!requirements.txt
+!02_sql/
+!02_sql/*.sql
+!03_mongodb/
+!03_mongodb/*.js
+!04_hybrid/
+!04_hybrid/*.py
+!05_bonus/
+!05_bonus/*.py
+!scripts/
+!scripts/demo.py
+!scripts/sqlite_demo.py
+!scripts/verify_roles.py
