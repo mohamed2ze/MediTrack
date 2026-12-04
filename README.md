@@ -2,6 +2,12 @@
 
 MediTrack is a DS 411 hybrid database project for a fictional clinic in Alexandria. SQLite stores clinic operations. MongoDB stores visit-level clinical records. A Python program combines the two for the doctor's upcoming appointment list.
 
+## Architecture
+
+![MediTrack morning-list data flow between SQLite, Python, and MongoDB](docs/images/morning-list.png)
+
+SQLite finds patients with upcoming appointments. MongoDB returns the most recent HbA1c for those patients, and Python combines the qualifying results. PostgreSQL exercises the role grants against a separate demo database.
+
 ## Run the demo
 
 Use Docker Engine with Docker Compose and run from the project root.
@@ -20,6 +26,12 @@ For the published image, authenticate Docker to the private GitHub Container Reg
 docker pull ghcr.io/mohamed2ze/meditrack:latest
 MEDITRACK_IMAGE=ghcr.io/mohamed2ze/meditrack:latest docker compose up --no-build --abort-on-container-exit --exit-code-from app
 ```
+
+## Relational design
+
+![Crow’s Foot entity relationship diagram for the MediTrack SQLite database](01_design/ERD.png)
+
+The appointment connects the patient and doctor to prescriptions and billing. The visit identifier also links each completed appointment to its MongoDB document.
 
 ## Project files
 

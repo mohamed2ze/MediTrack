@@ -13,7 +13,7 @@ FILES = (
     "03_mongodb/insert_data.js", "03_mongodb/queries.js", "03_mongodb/aggregations.js",
     "03_mongodb/security.js", "04_hybrid/integration.py", "04_hybrid/README.md",
     "05_bonus/concurrency.py", "05_bonus/README.md", "report.pdf", "contribution.md",
-    "README.md", "Dockerfile", "compose.yaml", "requirements.txt", ".dockerignore",
+    "README.md", "docs/images/morning-list.png", "Dockerfile", "compose.yaml", "requirements.txt", ".dockerignore",
     "scripts/sqlite_demo.py", "scripts/verify_roles.py", "scripts/demo.py",
     "scripts/build_erd.py", "scripts/build_report.py", "scripts/package_submission.py",
 )

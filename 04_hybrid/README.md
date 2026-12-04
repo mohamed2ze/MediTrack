@@ -1,5 +1,7 @@
 # Run the hybrid query
 
+![The H1 morning-list data flow](../docs/images/morning-list.png)
+
 From the project root, run the full demo to initialize both stores, verify their relationships, and print H1.
 
 ```sh
