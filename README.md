@@ -20,7 +20,7 @@ docker compose down
 
 The app creates an isolated SQLite seed, initializes MongoDB, runs the numbered exercises, checks the completed-visit links, and demonstrates account permissions using PostgreSQL 17 and MongoDB 8. Both service databases use temporary storage on a private Compose network. The demo exits when verification completes and prints the doctor's list. Default credentials in Compose are for this synthetic demo. They can be overridden with the corresponding environment variables.
 
-For the published image, authenticate Docker to the private GitHub Container Registry with authorized package-read credentials and pull the image before starting Compose.
+Pull the public image before starting Compose. GitHub Container Registry allows anonymous pulls for this package.
 
 ```sh
 docker pull ghcr.io/mohamed2ze/meditrack:latest
