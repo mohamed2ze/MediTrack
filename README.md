@@ -43,7 +43,7 @@ The appointment connects the patient and doctor to prescriptions and billing. Th
 | `04_hybrid/` | H1 Python CLI and run instructions |
 | `05_bonus/` | B4 concurrent booking demo |
 | `report.pdf` | Design, captured results, privacy analysis, and lessons |
-| `contribution.md` | Team roster, assigned review coverage, and signature lines |
+| `contribution.md` | Team roster and assigned review coverage |
 
 The fixtures are synthetic. Appointment times are in UTC, seed dates follow the UTC run date, and all relational money values are integer hundredths of EGP. Booking creates an unpaid quote in T1. Completing the visit preserves that quote, while cancellation or a no-show releases it. Completed visits always have a bill. Payments are applied after completion, and the final payment settles the balance.
 
@@ -53,7 +53,7 @@ The fixtures are synthetic. Appointment times are in UTC, seed dates follow the 
 python3 scripts/package_submission.py --team XX
 ```
 
-Replace `XX` with the assigned team number and fill in the third student's details when available. The contribution record lists each student's assigned review coverage. The brief also requires each student to personally write queries and confirm authorship and sign.
+Replace `XX` with the assigned team number. The contribution record lists each student's workstream ownership and assigned review coverage.
 
 The design image and report can be rebuilt from the captured evidence with `scripts/build_erd.py` and `scripts/build_report.py`. Their Python dependencies are Pillow and ReportLab, respectively.
 

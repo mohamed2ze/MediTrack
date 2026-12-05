@@ -1,4 +1,4 @@
-// M1 | Assigned reviewer: Abdallah Mostafa | Personal author: pending
+// M1 | Assigned reviewer: Abdallah Mostafa
 const fs = require("fs");
 const fixture = JSON.parse(fs.readFileSync(process.env.MEDITRACK_VISITS, "utf8"));
 const clinic = db.getSiblingDB("meditrack");

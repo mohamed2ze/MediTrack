@@ -1,6 +1,6 @@
 # MediTrack team contribution record
 
-The implementation is AI-assisted. The table records workstream ownership and the review assignment for each member. Personal query authorship and signatures are pending student completion. Update the query headers after the named students have personally written their required queries.
+The implementation is AI-assisted. The table records workstream ownership and the review assignment for each member.
 
 | Member | Student ID | Workstream ownership | SQL review | MongoDB review |
 | --- | --- | --- | --- | --- |

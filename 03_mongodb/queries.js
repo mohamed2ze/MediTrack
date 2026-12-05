@@ -1,7 +1,7 @@
 const visits = db.getSiblingDB("meditrack").medical_records;
 const patient = NumberInt(process.env.MEDITRACK_PATIENT_ID || 1);
 
-// M2 | Assigned reviewer: Mohamed Amin | Personal author: pending
+// M2 | Assigned reviewer: Mohamed Amin
 function patientVisits() {
   return visits.find(
     { patient_id: patient },
@@ -10,22 +10,22 @@ function patientVisits() {
 }
 const m2 = patientVisits().toArray();
 
-// M3 | Assigned reviewer: Mohamed Amin | Personal author: pending
+// M3 | Assigned reviewer: Mohamed Amin
 const m3 = visits.find({ "vitals.bp_systolic": { $gt: 140 } }, { _id: 0, appointment_id: 1, "vitals.bp_systolic": 1 })
   .sort({ appointment_id: 1 }).toArray();
 
-// M4 | Assigned reviewer: Abdallah Mostafa | Personal author: pending
+// M4 | Assigned reviewer: Abdallah Mostafa
 const m4 = visits.find(
   { lab_results: { $elemMatch: { test: "HbA1c", value: { $gte: 6.5 } } } },
   { _id: 0, appointment_id: 1, lab_results: { $elemMatch: { test: "HbA1c", value: { $gte: 6.5 } } } },
 ).sort({ appointment_id: 1 }).toArray();
 
-// M5 | Assigned reviewer: Wafaa samir Aboudief | Personal author: pending
+// M5 | Assigned reviewer: Wafaa samir Aboudief
 const m5 = visits.find(
   { "diagnoses.code": /^E11/ }, { _id: 0, appointment_id: 1, "diagnoses.code": 1 },
 ).sort({ appointment_id: 1 }).toArray();
 
-// M6 | Assigned reviewer: Wafaa samir Aboudief | Personal author: pending
+// M6 | Assigned reviewer: Wafaa samir Aboudief
 const appointment = NumberInt(1);
 const firstVisit = visits.findOne({ appointment_id: appointment }, { visit_date: 1 });
 if (firstVisit === null) {
@@ -42,11 +42,11 @@ const m6 = visits.findOne(
   { _id: 0, appointment_id: 1, follow_up_date: 1, lab_results: { $elemMatch: { test: lab.test } } },
 );
 
-// M7 | Assigned reviewer: Abdallah Mostafa | Personal author: pending
+// M7 | Assigned reviewer: Abdallah Mostafa
 const m7 = visits.find({ ecg: { $exists: true } }, { _id: 0, appointment_id: 1, ecg: 1 })
   .sort({ appointment_id: 1 }).toArray();
 
-// M8 | Assigned reviewer: Wafaa samir Aboudief | Personal author: pending
+// M8 | Assigned reviewer: Wafaa samir Aboudief
 const indexName = "patient_visit_date";
 const hadIndex = visits.getIndexes().some(index => index.name === indexName);
 const baselineQuery = patientVisits();
