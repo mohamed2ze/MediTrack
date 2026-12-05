@@ -89,7 +89,7 @@ def frame(canvas, document):
 def report(evidence):
     as_of = datetime.fromisoformat(evidence["as_of"])
     building = [
-        p("DS 411 FINAL PROJECT  /  TEAM XX", KICKER),
+        p("DS 411 FINAL PROJECT", KICKER),
         p("MediTrack", TITLE),
         p("A hybrid database for clinic operations and clinical records", BODY),
         grid(["Team member", "Student ID", "Area"], [
@@ -273,7 +273,7 @@ def report(evidence):
         p("<b>Match within arrays before aggregating across visits.</b> HbA1c filters need one matching lab result element. The hybrid threshold belongs after selecting the latest result so past high readings cannot qualify a current normal reading."),
         p("<b>Use exact money arithmetic and verify the link.</b> Integer cents preserve settlement arithmetic and pre-aggregation avoids split-payment duplication. Comparing cross-store keys and dates exposes partial completion and stale clinical records."),
         p("Source and reproducibility", SUB),
-        p("Assignment source is the DS 411 MediTrack student brief, physical pages 1-7 of the distributed requirements PDF. Every displayed output is a copy or excerpt from the Docker Compose verification. JSON evidence can be exported with docker compose cp. Team XX is the submission-number placeholder.", SMALL),
+        p("Assignment source is the DS 411 MediTrack student brief, physical pages 1-7 of the distributed requirements PDF. Every displayed output is a copy or excerpt from the Docker Compose verification. JSON evidence can be exported with docker compose cp.", SMALL),
     ])
     return building
 

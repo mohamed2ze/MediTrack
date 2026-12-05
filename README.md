@@ -50,10 +50,10 @@ The fixtures are synthetic. Appointment times are in UTC, seed dates follow the 
 ## Package the submission
 
 ```sh
-python3 scripts/package_submission.py --team XX
+python3 scripts/package_submission.py
 ```
 
-Replace `XX` with the assigned team number. The contribution record lists each student's workstream ownership and assigned review coverage.
+The contribution record lists each student's workstream ownership and assigned review coverage.
 
 The design image and report can be rebuilt from the captured evidence with `scripts/build_erd.py` and `scripts/build_report.py`. Their Python dependencies are Pillow and ReportLab, respectively.
 

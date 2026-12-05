@@ -1,8 +1,6 @@
 """Package the requested MediTrack submission and its runnable Docker entry point."""
 
-import argparse
 from pathlib import Path
-import re
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,16 +18,11 @@ FILES = (
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--team", default="XX", help="Assigned team number.")
-    args = parser.parse_args()
-    if args.team != "XX" and not re.fullmatch(r"[0-9]+", args.team):
-        parser.error("--team must be a team number or XX")
-    stem = f"Team{args.team}_MediTrack"
+    stem = "MediTrack"
     target = ROOT / f"{stem}.zip"
     missing = [name for name in FILES if not (ROOT / name).is_file()]
     if missing:
-        parser.error("missing submission files: " + ", ".join(missing))
+        raise FileNotFoundError("missing submission files: " + ", ".join(missing))
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as archive:
         for relative in FILES:
             archive.write(ROOT / relative, f"{stem}/{relative}")
