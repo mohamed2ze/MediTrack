@@ -56,3 +56,13 @@ python3 scripts/package_submission.py --team XX
 Replace `XX` with the assigned team number and fill in the third student's details when available. The contribution record lists each student's assigned review coverage. The brief also requires each student to personally write queries and confirm authorship and sign.
 
 The design image and report can be rebuilt from the captured evidence with `scripts/build_erd.py` and `scripts/build_report.py`. Their Python dependencies are Pillow and ReportLab, respectively.
+
+`report.pdf` is a generated build artifact (gitignored, like `*.zip` and `meditrack-evidence.json`); it is not edited by hand. To regenerate it you need the full verification pipeline: MongoDB and PostgreSQL running, the `mongosh` shell, and Python packages `pymongo`, `psycopg`, `psycopg2-binary`, and `reportlab`.
+
+```sh
+# Start MongoDB (with auth) and PostgreSQL, then export evidence:
+python3 scripts/demo.py --evidence /tmp/meditrack-evidence.json
+# Rebuild the report from that evidence:
+python3 scripts/build_report.py /tmp/meditrack-evidence.json
+```
+`demo.py` verifies SQLite Q1–Q15 / T1–T2, MongoDB M1–M8 / A1–A3 / roles, PostgreSQL grants, the hybrid H1 query, and bonus B4, then writes the evidence JSON that `build_report.py` consumes.

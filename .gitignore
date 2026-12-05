@@ -9,4 +9,5 @@ __pycache__/
 *.sqlite3-*
 meditrack-evidence.json
 *.zip
+report.pdf
 Healthcare-Proj-Req.pdf
