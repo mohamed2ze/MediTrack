@@ -95,7 +95,7 @@ def report(evidence):
         grid(["Team member", "Student ID", "Area"], [
             ["Mohamed Amin", "202303372", "SQL architecture"],
             ["Abdallah Mostafa", "202203005", "MongoDB"],
-            ["[Third student name]", "[Student ID]", "Security and integration"],
+            ["Wafaa samir Aboudief", "202200957", "Security and integration"],
         ], [176, 106, WIDTH - 282]),
         Spacer(1, 17),
         *section("01  /  DESIGN", "Relational model"),

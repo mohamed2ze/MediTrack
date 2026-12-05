@@ -20,12 +20,12 @@ const m4 = visits.find(
   { _id: 0, appointment_id: 1, lab_results: { $elemMatch: { test: "HbA1c", value: { $gte: 6.5 } } } },
 ).sort({ appointment_id: 1 }).toArray();
 
-// M5 | Assigned reviewer: Third student | Personal author: pending
+// M5 | Assigned reviewer: Wafaa samir Aboudief | Personal author: pending
 const m5 = visits.find(
   { "diagnoses.code": /^E11/ }, { _id: 0, appointment_id: 1, "diagnoses.code": 1 },
 ).sort({ appointment_id: 1 }).toArray();
 
-// M6 | Assigned reviewer: Third student | Personal author: pending
+// M6 | Assigned reviewer: Wafaa samir Aboudief | Personal author: pending
 const appointment = NumberInt(1);
 const firstVisit = visits.findOne({ appointment_id: appointment }, { visit_date: 1 });
 if (firstVisit === null) {
@@ -46,7 +46,7 @@ const m6 = visits.findOne(
 const m7 = visits.find({ ecg: { $exists: true } }, { _id: 0, appointment_id: 1, ecg: 1 })
   .sort({ appointment_id: 1 }).toArray();
 
-// M8 | Assigned reviewer: Third student | Personal author: pending
+// M8 | Assigned reviewer: Wafaa samir Aboudief | Personal author: pending
 const indexName = "patient_visit_date";
 const hadIndex = visits.getIndexes().some(index => index.name === indexName);
 const baselineQuery = patientVisits();

@@ -32,20 +32,20 @@ FROM departments AS dep JOIN doctors AS d USING (department_id)
 JOIN appointments AS a USING (doctor_id)
 GROUP BY dep.department_id HAVING COUNT(*) > 20 ORDER BY appointments DESC, department;
 
--- Q7 | Assigned reviewer: Third student | Personal author: pending
+-- Q7 | Assigned reviewer: Wafaa samir Aboudief | Personal author: pending
 SELECT p.patient_id, p.first_name, p.last_name
 FROM patients AS p
 WHERE NOT EXISTS (SELECT 1 FROM appointments AS a WHERE a.patient_id = p.patient_id)
 ORDER BY p.patient_id;
 
--- Q8 | Assigned reviewer: Third student | Personal author: pending
+-- Q8 | Assigned reviewer: Wafaa samir Aboudief | Personal author: pending
 SELECT dep.name AS department, COALESCE(SUM(p.amount_cents), 0) AS collected_cents
 FROM departments AS dep LEFT JOIN doctors AS d USING (department_id)
 LEFT JOIN appointments AS a USING (doctor_id)
 LEFT JOIN bills AS b USING (appointment_id) LEFT JOIN payments AS p USING (bill_id)
 GROUP BY dep.department_id ORDER BY collected_cents DESC, department;
 
--- Q9 | Assigned reviewer: Third student | Personal author: pending
+-- Q9 | Assigned reviewer: Wafaa samir Aboudief | Personal author: pending
 SELECT m.name AS medication, COUNT(*) AS prescriptions
 FROM medications AS m JOIN prescriptions AS p USING (medication_id)
 GROUP BY m.medication_id ORDER BY prescriptions DESC, medication LIMIT 3;
@@ -68,7 +68,7 @@ SELECT full_name AS doctor, appointments FROM counts
 WHERE appointments > (SELECT AVG(appointments) FROM counts)
 ORDER BY appointments DESC, doctor;
 
--- Q12 | Assigned reviewer: Third student | Personal author: pending
+-- Q12 | Assigned reviewer: Wafaa samir Aboudief | Personal author: pending
 WITH paid AS (
     SELECT bill_id, SUM(amount_cents) AS paid_cents FROM payments GROUP BY bill_id
 )
@@ -98,7 +98,7 @@ SELECT dep.name AS department, doctor, completed_visits,
 FROM visit_counts JOIN departments AS dep USING (department_id)
 ORDER BY department, department_rank, doctor;
 
--- Q15 | Assigned reviewer: Third student | Personal author: pending
+-- Q15 | Assigned reviewer: Wafaa samir Aboudief | Personal author: pending
 CREATE VIEW IF NOT EXISTS v_patient_summary AS
 WITH paid AS (
     SELECT bill_id, SUM(amount_cents) AS paid_cents FROM payments GROUP BY bill_id
