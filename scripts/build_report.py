@@ -93,9 +93,9 @@ def report(evidence):
         p("MediTrack", TITLE),
         p("A hybrid database for clinic operations and clinical records", BODY),
         grid(["Team member", "Student ID", "Area"], [
-            ["Mohamed Amin", "202303372", "SQL architecture"],
+            ["Mohamed Amin", "202303372", "SQL architecture, hybrid (H1), bonus (B4)"],
             ["Wafaa samir Aboudief", "202200957", "MongoDB"],
-            ["Abdallah Mostafa", "202203005", "Security and integration"],
+            ["Abdallah Mostafa", "202203005", "Security"],
         ], [176, 106, WIDTH - 282]),
         Spacer(1, 17),
         *section("01  /  DESIGN", "Relational model"),
