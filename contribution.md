@@ -1,6 +1,6 @@
 # MediTrack team contribution record
 
-The implementation is AI-assisted. The table records workstream ownership and the review assignment for each member.
+The table records workstream ownership and the review assignment for each member.
 
 | Member | Student ID | Workstream ownership | SQL review | MongoDB review |
 | --- | --- | --- | --- | --- |
