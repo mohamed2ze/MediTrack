@@ -278,19 +278,7 @@ python3 scripts/demo.py --evidence /tmp/meditrack-evidence.json
 python3 scripts/build_report.py /tmp/meditrack-evidence.json
 ```
 
-`report.pdf` is a generated build artifact and is gitignored. Regenerating it needs the full verification pipeline plus `reportlab`; `scripts/build_erd.py` needs Pillow. The `package_submission.py` script expects `report.pdf` to be present.
-
-## Gotchas and limitations
-
-- **Ephemeral services.** MongoDB and PostgreSQL use `tmpfs`. Restarting or removing the containers loses their data; that is deliberate for a repeatable demo.
-- **Date-sensitive seed.** Appointment dates are generated relative to `datetime('now')`, and H1 uses the current UTC time unless `--as-of` is supplied. A stale database can produce a different morning list.
-- **Cross-store consistency is application-level.** There is no two-phase commit. The export manifest, `reconcile`, and the unique `appointment_id` index are the consistency mechanism.
-- **SQLite security is not per-user.** The views are reporting projections; anyone with the database file can read it. The report and `security.sql` call this out.
-- **M6 writes to MongoDB.** The query/aggregation exercise is mostly read-only, but M6 pushes a lab result and sets `follow_up_date`. The seed is written to tolerate reruns, and M8’s index creation is idempotent.
-- **`scripts/demo.py` is not standalone.** Outside Compose it needs MongoDB, PostgreSQL, `mongosh`, and the environment variables that point at them. `04_hybrid/integration.py` needs an initialized SQLite file and `MEDITRACK_MONGO_URI`.
-- **No unit-test suite.** Verification is the integration demo plus the manual release workflow. The workflow is `workflow_dispatch` only, runs on a self-hosted runner on the default branch, builds and verifies the image, then pushes `:<sha>` and `:latest` to GHCR and checks that the digests match.
-- **Generated files are excluded.** `report.pdf`, `MediTrack.zip`, `meditrack-evidence.json`, `*.db`, and `Healthcare-Proj-Req.pdf` are gitignored.
-- **Synthetic data only.** Names, phones, national IDs, clinical notes, and vitals are fabricated for the course demo.
+`report.pdf` is a generated build artifact. Regenerating it needs the full verification pipeline plus `reportlab`; `scripts/build_erd.py` needs Pillow. The `package_submission.py` script expects `report.pdf` to be present.
 
 ## Where to start reading
 
@@ -299,15 +287,3 @@ python3 scripts/build_report.py /tmp/meditrack-evidence.json
 - **Changing the clinical record:** start with `01_design/mongo_schema.md`, then `03_mongodb/insert_data.js` (validator and seed) and `03_mongodb/queries.js` (M2–M8).
 - **Changing H1:** `04_hybrid/integration.py::morning_list` plus the H1 assertions in `scripts/demo.py::capture_evidence`.
 - **Changing permissions:** `02_sql/security.sql`, `02_sql/grants.sql`, `03_mongodb/security.js`, and `scripts/verify_roles.py` together. The verification script is the executable specification of who may do what.
-
-## Team and assignment context
-
-`contribution.md` records the workstream ownership and peer-review coverage for the three team members:
-
-| Member | Workstream |
-| --- | --- |
-| Mohamed Amin | SQL architecture: ERD, normalization, SQLite schema, seed, queries, transactions, H1, B4. |
-| Wafaa samir Aboudief | NoSQL engineering: MongoDB schema, seed, queries, aggregations, indexes. |
-| Abdallah Mostafa | Security and integration: views, grants, audit, research projection. |
-
-The implementation is AI-assisted, as stated in `contribution.md`. The generated `report.pdf` contains the design write-up, captured query results, privacy analysis, and lessons; this file focuses on navigating and running the repository.
