@@ -13,7 +13,7 @@ const a1 = visits.aggregate([
   { $sort: { systolic: -1, diastolic: -1, _id: 1 } },
 ]).toArray();
 
-// A2 | Assigned reviewer: Abdallah Mostafa
+// A2 | Assigned reviewer: Wafaa samir Aboudief
 const a2 = visits.aggregate([
   { $unwind: "$diagnoses" },
   { $group: { _id: { code: "$diagnoses.code", description: "$diagnoses.description" }, count: { $sum: 1 } } },
@@ -22,7 +22,7 @@ const a2 = visits.aggregate([
   { $project: { _id: 0, code: "$_id.code", description: "$_id.description", count: 1 } },
 ]).toArray();
 
-// A3 | Assigned reviewer: Wafaa samir Aboudief
+// A3 | Assigned reviewer: Abdallah Mostafa
 const a3 = visits.aggregate([
   { $unwind: "$lab_results" },
   { $match: { "lab_results.flag": "H" } },

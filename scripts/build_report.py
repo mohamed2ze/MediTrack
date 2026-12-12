@@ -94,8 +94,8 @@ def report(evidence):
         p("A hybrid database for clinic operations and clinical records", BODY),
         grid(["Team member", "Student ID", "Area"], [
             ["Mohamed Amin", "202303372", "SQL architecture"],
-            ["Abdallah Mostafa", "202203005", "MongoDB"],
-            ["Wafaa samir Aboudief", "202200957", "Security and integration"],
+            ["Wafaa samir Aboudief", "202200957", "MongoDB"],
+            ["Abdallah Mostafa", "202203005", "Security and integration"],
         ], [176, 106, WIDTH - 282]),
         Spacer(1, 17),
         *section("01  /  DESIGN", "Relational model"),
