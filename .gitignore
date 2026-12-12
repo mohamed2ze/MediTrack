@@ -3,11 +3,6 @@ __pycache__/
 .venv/
 .env
 .env.*
-*.db
 *.db-*
 *.sqlite3
 *.sqlite3-*
-meditrack-evidence.json
-*.zip
-report.pdf
-Healthcare-Proj-Req.pdf
